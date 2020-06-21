@@ -14,6 +14,7 @@ All game functions can be accessed from the `game` table (ex: `game.SendPacket`)
 * [GetTileMap](#GetTileMap)
 * [OnTextGameMessage](#OnTextGameMessage)
 * [GetInventory](#GetInventory)
+* [GetWorld](#GetWorld)
 
 # Objects
 * [Packet](#Packet)
@@ -26,6 +27,9 @@ All game functions can be accessed from the `game` table (ex: `game.SendPacket`)
 * [InventoryItem](#InventoryItem)
 * [World](#World)
 * [DroppedItem](#DroppedItem)
+
+# Built-in functions
+* [variant.Create](#variant_Create)
 
 ---
 
@@ -64,7 +68,7 @@ pkt.type = 1
 pkt.flags = 8
 pkt.netid = -1
 local data = variant.Create({
-    {type=2,value="OnTextOverlay"},
+    {type=2,value="OnConsoleMessage"},
     {type=2,value="hello"}
 })
 game.ProcessTankUpdatePacket(pkt, data)
@@ -201,6 +205,8 @@ List of methods available for [Packet](#Packet) objects:
    Returns a string that contains extended data of the packet
 
 ## Vec2
+A new [Vec2](#Vec2) object can be created with the `Vec2()` function.
+
 List of variables accessible from [Vec2](#Vec2) objects:
 |   Type   |   Name   | Description |
 | :------: | :------: | :---------: |
@@ -223,6 +229,12 @@ List of variables accessible from [Player](#Player) objects:
 | number | `netid` |
 | number | `userid` |
 | number | `skincolor` | Player skin color in BGRA format |
+
+List of methods available for [Player](#Player) objects:
+
+* GetClothes()
+
+   Returns a table containing item IDs of clothes the player is wearing
 
 ## Camera
 List of variables accessible from [Camera](#Camera) objects:
@@ -291,3 +303,24 @@ List of variables accessible from [DroppedItem](#DroppedItem) objects:
 | number | `id` | Item ID |
 | number | `amount` | Item amount |
 | number | `index` | Item index |
+
+---
+
+## variant_Create
+`variant.Create(vlist)`
+
+Creates a variantlist from the table provided.
+
+Example:
+```lua
+-- Send a console message to self
+local pkt = Packet()
+pkt.type = 1
+pkt.flags = 8
+pkt.netid = -1
+local data = variant.Create({
+    {type=2,value="OnConsoleMessage"},
+    {type=2,value="hello"}
+})
+game.ProcessTankUpdatePacket(pkt, data)
+```
