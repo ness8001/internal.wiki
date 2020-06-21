@@ -1,3 +1,7 @@
+# This wiki is incomplete
+
+---
+
 # Game functions
 All game functions can be accessed from the `game` table (ex: `game.SendPacket`)
 
@@ -8,6 +12,8 @@ All game functions can be accessed from the `game` table (ex: `game.SendPacket`)
 
 # Objects
 * [Packet](#Packet)
+* [Vec2](#Vec2)
+* [Player](#Player)
 
 ---
 
@@ -110,3 +116,14 @@ List of methods available for [Vec2](#Vec2) objects:
 * length()
 
    Returns the length of the vector
+
+## Player
+List of variables accessible from [Player](#Player) objects:
+|   Type   |   Name   | Description |
+| :------: | :------: | :---------: |
+| [Vec2](#Vec2)   | `pos`   | Player position |
+| [Vec2](#Vec2)   | `size`   | Player rectangle size |
+| string | `name` |
+| number | netid |
+| number | userid |
+| number | skincolor | Player skin color in BGRA format |
