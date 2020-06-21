@@ -16,6 +16,15 @@ All game functions can be accessed from the `game` table (ex: `game.SendPacket`)
 * [GetInventory](#GetInventory)
 * [GetWorld](#GetWorld)
 
+# Hooks
+[How to use hooks](#h_Hooks)
+* [SendPacket](#h_SendPacket)
+* [SendPacketRaw](#h_SendPacketRaw)
+* [ProcessTankUpdatePacket](#h_ProcessTankUpdatePacket)
+* [OnVarlist](#h_OnVarlist)
+* [OnTextGameMessage](#h_OnTextGameMessage)
+* [DrawScaled](#h_DrawScaled)
+
 # Objects
 * [Packet](#Packet)
 * [Vec2](#Vec2)
@@ -174,6 +183,96 @@ end
 
 ---
 
+<a id="h_Hooks"></a>
+## Hooks
+Hooks can be used with the following functions:  
+`hook.Add(hook, name, function)`  
+`hook.Remove(hook, name)`  
+Where `hook` is the function that will be hooked, `name` is the identifier for the hook and `function` is the function that is going to be called for the hook.  
+If `function` returns true, then the original function that was hooked will not be called.
+
+<a id="h_SendPacket"></a>
+### SendPacket hook
+Hooks the [SendPacket](#SendPacket) function.
+
+Example:
+```lua
+-- Prints all messages sent to the server
+hook.Add("SendPacket", "hook for SendPacket", function(message, messageType)
+    print(message)
+end)
+```
+
+<a id="h_SendPacketRaw"></a>
+### SendPacketRaw hook
+Hooks the [SendPacketRaw](#SendPacketRaw) function.
+
+Example:
+```lua
+-- Blocks self ban packets from being sent to the server
+hook.Add("SendPacketRaw", "hook for SendPacketRaw", function(packet)
+    if packet.type == 25 then
+        print("Blocked self ban packet")
+        return true
+    end
+end)
+```
+
+<a id="h_ProcessTankUpdatePacket"></a>
+### ProcessTankUpdatePacket hook
+Hooks the [ProcessTankUpdatePacket](#ProcessTankUpdatePacket) function.
+
+Example:
+```lua
+hook.Add("ProcessTankUpdatePacket", "hook for ProcessTankUpdatePacket", function(packet)
+    print("Received packet with type " .. packet.type .. " from the server")
+end)
+```
+
+<a id="h_OnVarlist"></a>
+### ProcessTankUpdatePacket hook
+Intercepts all variantlists coming from the server.
+
+Example:
+```lua
+-- Give ourselves unlimited zoom by setting mstate to 1
+hook.Add("OnVarlist", "unlimited zoom", function(vlist, pkt)
+    if vlist[1].value == "OnSpawn" and vlist[2].value:find("type|local") then
+        vlist[2].value = vlist[2].value:gsub("\nmstate|0", "\nmstate|1")
+        game.ProcessTankUpdatePacket(pkt, variant.Create(vlist))
+        return true
+    end
+end)
+```
+
+<a id="h_OnTextGameMessage"></a>
+### OnTextGameMessage hook
+Hooks the [OnTextGameMessage](#OnTextGameMessage) function.
+
+Example:
+```lua
+-- Print messages we receive from the server
+hook.Add("OnTextGameMessage", "hook for OnTextGameMessage", function(message)
+    print(message)
+end)
+```
+
+<a id="h_DrawScaled"></a>
+### DrawScaled hook
+Hooks the DrawScaled function.
+
+Example:
+```lua
+-- Replace all text drawn with "123"
+hook.Add("DrawScaled", "hook for DrawScaled", function(x, y, text, scale, color, font)
+    text = "123"
+    game.DrawScaled(x, y, text, scale, color, font)
+    return true
+end)
+```
+
+---
+
 ## Packet
 List of variables accessible from [Packet](#Packet) objects:
 |   Type   |   Name   | Description |
@@ -198,10 +297,8 @@ List of variables accessible from [Packet](#Packet) objects:
 | number   | `ypunch`   |
 | number   | `datasize` | Extended data size |
 
-List of methods available for [Packet](#Packet) objects:
-
-* GetData()
-
+List of methods available for [Packet](#Packet) objects:  
+* GetData()  
    Returns a string that contains extended data of the packet
 
 ## Vec2
@@ -213,10 +310,8 @@ List of variables accessible from [Vec2](#Vec2) objects:
 | number   | `x`   |
 | number   | `y`   |
 
-List of methods available for [Vec2](#Vec2) objects:
-
-* length()
-
+List of methods available for [Vec2](#Vec2) objects:  
+* length()  
    Returns the length of the vector
 
 ## Player
@@ -230,10 +325,8 @@ List of variables accessible from [Player](#Player) objects:
 | number | `userid` |
 | number | `skincolor` | Player skin color in BGRA format |
 
-List of methods available for [Player](#Player) objects:
-
-* GetClothes()
-
+List of methods available for [Player](#Player) objects:  
+* GetClothes()  
    Returns a table containing item IDs of clothes the player is wearing
 
 ## Camera
@@ -242,21 +335,16 @@ List of variables accessible from [Camera](#Camera) objects:
 | :------: | :------: | :---------: |
 | number | `zoom` | Camera zoom level |
 
-List of methods available for [Camera](#Camera) objects:
-
-* ScreenToWorld(screenPos)
-
+List of methods available for [Camera](#Camera) objects:  
+* ScreenToWorld(screenPos)  
    Returns a [Vec2](#Vec2) of the corresponding world position of [Vec2](#Vec2) screenPos on the screen
 
-* WorldToScreen(worldPos)
-
+* WorldToScreen(worldPos)  
    Returns a [Vec2](#Vec2) of the corresponding screen position of [Vec2](#Vec2) worldPos in the world
 
 ## NetObjMgr
-List of methods available for [NetObjMgr](#NetObjMgr) objects:
-
-* GetPlayers()
-
+List of methods available for [NetObjMgr](#NetObjMgr) objects:  
+* GetPlayers()  
    Returns a table of [Player](#Player) objects for every player in the world with their netID as key.
 
 ## TileMap
@@ -266,10 +354,8 @@ List of variables accessible from [TileMap](#TileMap) objects:
 | number | `width` | World width |
 | number | `width` | World height |
 
-List of methods available for [TileMap](#TileMap) objects:
-
-* TileAt(pos)
-
+List of methods available for [TileMap](#TileMap) objects:  
+* TileAt(pos)  
    Takes a Vec2 argument and returns a [Tile](#Tile) object for the tile at given position.
 
 ## Tile
@@ -287,10 +373,8 @@ List of variables accessible from [InventoryItem](#InventoryItem) objects:
 | number | `amount` | Item amount |
 
 ## World
-List of methods available for [World](#World) objects:
-
-* GetItems()
-
+List of methods available for [World](#World) objects:  
+* GetItems()  
    Returns a table of [DroppedItem](#DroppedItem) objects for every dropped item in the world.
 
 ## DroppedItem
@@ -306,7 +390,8 @@ List of variables accessible from [DroppedItem](#DroppedItem) objects:
 
 ---
 
-## variant_Create
+<a id="variant_Create"></a>
+## variant.Create
 `variant.Create(vlist)`
 
 Creates a variantlist from the table provided.
