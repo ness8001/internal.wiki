@@ -9,11 +9,23 @@ All game functions can be accessed from the `game` table (ex: `game.SendPacket`)
 * [SendPacketRaw](#SendPacketRaw)
 * [ProcessTankUpdatePacket](#ProcessTankUpdatePacket)
 * [GetLocalPlayer](#GetLocalPlayer)
+* [GetNetObjMgr](#GetNetObjMgr)
+* [GetCamera](#GetCamera)
+* [GetTileMap](#GetTileMap)
+* [OnTextGameMessage](#OnTextGameMessage)
+* [GetInventory](#GetInventory)
 
 # Objects
 * [Packet](#Packet)
 * [Vec2](#Vec2)
 * [Player](#Player)
+* [Camera](#Camera)
+* [NetObjMgr](#NetObjMgr)
+* [TileMap](#TileMap)
+* [Tile](#Tile)
+* [InventoryItem](#InventoryItem)
+* [World](#World)
+* [DroppedItem](#DroppedItem)
 
 ---
 
@@ -72,6 +84,90 @@ if pl then
 end
 ```
 
+## GetNetObjMgr
+`game.GetNetObjMgr()`
+
+Returns the [NetObjMgr](#NetObjMgr) object of game's net object manager or nil if it doesn't exist.
+
+Example:
+```lua
+-- Print the name of everyone in the world
+local netobjmgr = game.GetNetObjMgr()
+if netobjmgr then
+    for _,pl in pairs(netobjmgr:GetPlayers()) do
+        print(pl.name)
+    end
+end
+```
+
+## GetCamera
+`game.GetCamera()`
+
+Returns the [Camera](#Camera) object of game's camera or nil if it doesn't exist.
+
+Example:
+```lua
+-- Print zoom level
+local camera = game.GetCamera()
+if camera then
+    print(camera.zoom)
+end
+```
+
+## GetTileMap
+`game.GetTileMap()`
+
+Returns the [TileMap](#TileMap) object of game's tilemap or nil if it doesn't exist.
+
+Example:
+```lua
+-- Print width and height of a world
+local tilemap = game.GetTileMap()
+if tilemap then
+    print(tilemap.width, tilemap.height)
+end
+```
+
+## OnTextGameMessage
+`game.ProcessTankUpdatePacket(message)`
+
+Emulates a text packet being received from the server.
+
+Example:
+```lua
+-- Play a super broadcast beep
+game.OnTextGameMessage("action|play_sfx\nfile|audio/beep.wav\ndelayMS|0")
+```
+
+## GetInventory
+`game.GetInventory()`
+
+Returns a table containing each [InventoryItem](#InventoryItem) in player's inventory.
+
+Example:
+```lua
+-- Print every item we have in our inventory
+for _, item in pairs(game.GetInventory()) do
+    print("Item: " .. item.id .. ", amount: " .. item.amount)
+end
+```
+
+## GetWorld
+`game.GetWorld()`
+
+Returns the [World](#World) object of the world you are in or nil if it doesn't exist.
+
+Example:
+```lua
+-- Prints all dropped items in a world
+local world = game.GetWorld()
+if world then
+    for _, item in pairs(world:GetItems()) do
+        print(item.amount .. " of item " .. item.id .. " dropped at " .. tostring(item.pos))
+    end
+end
+```
+
 ---
 
 ## Packet
@@ -124,6 +220,74 @@ List of variables accessible from [Player](#Player) objects:
 | [Vec2](#Vec2)   | `pos`   | Player position |
 | [Vec2](#Vec2)   | `size`   | Player rectangle size |
 | string | `name` |
-| number | netid |
-| number | userid |
-| number | skincolor | Player skin color in BGRA format |
+| number | `netid` |
+| number | `userid` |
+| number | `skincolor` | Player skin color in BGRA format |
+
+## Camera
+List of variables accessible from [Camera](#Camera) objects:
+|   Type   |   Name   | Description |
+| :------: | :------: | :---------: |
+| number | `zoom` | Camera zoom level |
+
+List of methods available for [Camera](#Camera) objects:
+
+* ScreenToWorld(screenPos)
+
+   Returns a [Vec2](#Vec2) of the corresponding world position of [Vec2](#Vec2) screenPos on the screen
+
+* WorldToScreen(worldPos)
+
+   Returns a [Vec2](#Vec2) of the corresponding screen position of [Vec2](#Vec2) worldPos in the world
+
+## NetObjMgr
+List of methods available for [NetObjMgr](#NetObjMgr) objects:
+
+* GetPlayers()
+
+   Returns a table of [Player](#Player) objects for every player in the world with their netID as key.
+
+## TileMap
+List of variables accessible from [TileMap](#TileMap) objects:
+|   Type   |   Name   | Description |
+| :------: | :------: | :---------: |
+| number | `width` | World width |
+| number | `width` | World height |
+
+List of methods available for [TileMap](#TileMap) objects:
+
+* TileAt(pos)
+
+   Takes a Vec2 argument and returns a [Tile](#Tile) object for the tile at given position.
+
+## Tile
+List of variables accessible from [Tile](#Tile) objects:
+|   Type   |   Name   | Description |
+| :------: | :------: | :---------: |
+| number | `fg` | Foreground |
+| number | `bg` | Background |
+
+## InventoryItem
+List of variables accessible from [InventoryItem](#InventoryItem) objects:
+|   Type   |   Name   | Description |
+| :------: | :------: | :---------: |
+| number | `id` | Item ID |
+| number | `amount` | Item amount |
+
+## World
+List of methods available for [World](#World) objects:
+
+* GetItems()
+
+   Returns a table of [DroppedItem](#DroppedItem) objects for every dropped item in the world.
+
+## DroppedItem
+List of variables accessible from [DroppedItem](#DroppedItem) objects:
+|   Type   |   Name   | Description |
+| :------: | :------: | :---------: |
+| number   | `x`   | Same as `pos` |
+| number   | `y`   | Same as `pos` |
+| [Vec2](#Vec2) | `pos`   | Same as `x` and `y` |
+| number | `id` | Item ID |
+| number | `amount` | Item amount |
+| number | `index` | Item index |
