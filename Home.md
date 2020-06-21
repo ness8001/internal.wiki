@@ -107,6 +107,6 @@ List of variables accessible from [Vec2](#Vec2) objects:
 
 List of methods available for [Vec2](#Vec2) objects:
 
-* Length()
+* length()
 
    Returns the length of the vector
