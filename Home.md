@@ -15,6 +15,7 @@ All game functions can be accessed from the `game` table (ex: `game.SendPacket`)
 * [OnTextGameMessage](#OnTextGameMessage)
 * [GetInventory](#GetInventory)
 * [GetWorld](#GetWorld)
+* [GetItemInfoMgr](#GetItemInfoMgr)
 
 # Hooks
 [How to use hooks](#h_Hooks)
@@ -36,6 +37,7 @@ All game functions can be accessed from the `game` table (ex: `game.SendPacket`)
 * [InventoryItem](#InventoryItem)
 * [World](#World)
 * [DroppedItem](#DroppedItem)
+* [ItemInfo](#ItemInfo)
 
 # Built-in functions
 * [variant.Create](#variant_Create)
@@ -178,6 +180,20 @@ if world then
     for _, item in pairs(world:GetItems()) do
         print(item.amount .. " of item " .. item.id .. " dropped at " .. tostring(item.pos))
     end
+end
+```
+
+## GetItemInfoMgr
+`game.GetItemInfoMgr()`
+
+Returns the [ItemInfoMgr](#ItemInfoMgr) object of game's item info manager.
+
+Example:
+```lua
+-- Print the name of dirt
+local info = game.GetItemInfoMgr():GetItemInfo(2)
+if info then
+    print(info.name)
 end
 ```
 
@@ -376,6 +392,23 @@ List of variables accessible from [InventoryItem](#InventoryItem) objects:
 List of methods available for [World](#World) objects:  
 * GetItems()  
    Returns a table of [DroppedItem](#DroppedItem) objects for every dropped item in the world.
+
+## ItemInfoMgr
+
+List of methods available for [ItemInfoMgr](#ItemInfoMgr) objects:  
+* GetSize()  
+   Returns the amount of items in the item info manager.
+
+* GetItemInfo(id)
+   Returns the [ItemInfo](#ItemInfo) object for an item with given id or nil if it doesn't exist. (You need to log in to the servers once to load items)
+
+## ItemInfo
+List of variables accessible from [ItemInfo](#ItemInfo) objects:
+|   Type   |   Name   | Description |
+| :------: | :------: | :---------: |
+| number   | `id`   | Item ID |
+| number   | `type`   | Item type |
+| string | `name`   | Item name |
 
 ## DroppedItem
 List of variables accessible from [DroppedItem](#DroppedItem) objects:
