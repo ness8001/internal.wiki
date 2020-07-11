@@ -389,6 +389,11 @@ List of variables accessible from [InventoryItem](#InventoryItem) objects:
 | number | `amount` | Item amount |
 
 ## World
+List of variables accessible from [World](#World) objects:
+|   Type   |   Name   | Description |
+| :------: | :------: | :---------: |
+| string | `name` | World name |
+
 List of methods available for [World](#World) objects:  
 * GetItems()  
    Returns a table of [DroppedItem](#DroppedItem) objects for every dropped item in the world.
