@@ -340,6 +340,8 @@ List of variables accessible from [Player](#Player) objects:
 | number | `netid` |
 | number | `userid` |
 | number | `skincolor` | Player skin color in BGRA format |
+| bool | `mstate` |
+| bool | `smstate` |
 
 List of methods available for [Player](#Player) objects:  
 * GetClothes()  
