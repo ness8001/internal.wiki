@@ -16,6 +16,7 @@ All game functions can be accessed from the `game` table (ex: `game.SendPacket`)
 * [GetInventory](#GetInventory)
 * [GetWorld](#GetWorld)
 * [GetItemInfoMgr](#GetItemInfoMgr)
+* [SetFPSLimit](#SetFPSLimit)
 
 # Hooks
 [How to use hooks](#h_Hooks)
@@ -195,6 +196,16 @@ local info = game.GetItemInfoMgr():GetItemInfo(2)
 if info then
     print(info.name)
 end
+```
+
+## SetFPSLimit
+`game.SetFPSLimit()`
+
+Set game's fps limit.
+
+Example:
+```lua
+game.SetFPSLimit(144)
 ```
 
 ---
